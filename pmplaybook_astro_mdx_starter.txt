@@ -1,0 +1,196 @@
+# pmplaybook.nz — Astro + MDX Starter
+
+This is the clean editorial starter for **The Planned Maintenance Playbook**, optimised for long‑form technical writing and Cloudflare Pages.
+
+---
+
+## 1. Project structure
+
+pmplaybook/
+├── src/
+│   ├── content/
+│   │   └── articles/
+│   │       └── example-article.mdx
+│   ├── components/
+│   │   ├── Callout.astro
+│   │   ├── KPI.astro
+│   │   └── Figure.astro
+│   ├── layouts/
+│   │   └── ArticleLayout.astro
+│   ├── pages/
+│   │   ├── index.astro
+│   │   └── articles/
+│   │       └── [...slug].astro
+│   └── styles/
+│       └── global.css
+├── public/
+│   └── images/
+├── astro.config.mjs
+├── package.json
+└── README.md
+
+---
+
+## 2. package.json
+
+{
+  "name": "pmplaybook",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^4.0.0",
+    "@astrojs/mdx": "^3.0.0",
+    "@astrojs/sitemap": "^3.0.0"
+  }
+}
+
+---
+
+## 3. astro.config.mjs
+
+import { defineConfig } from "astro/config";
+import mdx from "@astrojs/mdx";
+import sitemap from "@astrojs/sitemap";
+
+export default defineConfig({
+  site: "https://pmplaybook.nz",
+  integrations: [mdx(), sitemap()],
+  markdown: {
+    syntaxHighlight: "shiki"
+  }
+});
+
+---
+
+## 4. Global styles (editorial baseline)
+
+/* src/styles/global.css */
+
+:root {
+  --text: #1f2933;
+  --muted: #6b7280;
+  --accent: #1f4fd8;
+  --bg: #ffffff;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.7;
+  margin: 0;
+}
+
+article {
+  max-width: 70ch;
+  margin: 4rem auto;
+  padding: 0 1.25rem;
+}
+
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.3;
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 1.75rem; margin-top: 3rem; }
+
+p { margin: 1.25rem 0; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+---
+
+## 5. Article layout
+
+/* src/layouts/ArticleLayout.astro */
+
+---
+const { title, description, published } = Astro.props;
+---
+
+<article>
+  <header>
+    <h1>{title}</h1>
+    <p style="color: var(--muted);">{published}</p>
+    {description && <p>{description}</p>}
+  </header>
+  <slot />
+</article>
+
+---
+
+## 6. Dynamic article routing
+
+/* src/pages/articles/[...slug].astro */
+
+---
+import { getCollection } from "astro:content";
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("articles");
+  return posts.map(post => ({
+    params: { slug: post.slug },
+    props: post
+  }));
+}
+
+const { data, Content } = Astro.props;
+---
+
+<ArticleLayout {...data}>
+  <Content />
+</ArticleLayout>
+
+---
+
+## 7. Example MDX article
+
+/* src/content/articles/example-article.mdx */
+
+---
+title: "Why Planned Maintenance Is a System, Not a Schedule"
+description: "A systems-thinking perspective on why planning fails when treated as administration."
+published: 2025-01-01
+---
+
+Planned maintenance only works when it is treated as a **system**, not a list of dates.
+
+<Callout type="insight">
+Schedules don’t fail — systems do.
+</Callout>
+
+<KPI
+  name="Schedule Compliance"
+  definition="Percentage of planned work completed as scheduled"
+  target=">90%"
+  whyItMatters="Predictability enables flow and trust"
+/>
+
+---
+
+## 8. Cloudflare Pages settings
+
+- Framework preset: **Astro**
+- Build command: `npm run build`
+- Output directory: `dist`
+
+---
+
+## 9. Next steps
+
+1. Push this repo to GitHub
+2. Create a Cloudflare Pages project
+3. Bind **pmplaybook.nz** as the production domain
+4. Import WordPress articles one-by-one as MDX
+5. Add redirects and flip traffic when ready
+
+---
+
+This starter is intentionally minimal. Everything else is optional.
