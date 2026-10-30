@@ -1,0 +1,178 @@
+# Asset Care Playbook — Sitemap
+
+_Last Updated: February 27, 2026_
+
+---
+
+## Live Site
+
+**Production URL**: `https://assetcareplaybook.com`
+**Sitemap**: `https://assetcareplaybook.com/sitemap.xml`
+**Robots**: `https://assetcareplaybook.com/robots.txt`
+
+---
+
+## Page Structure
+
+### Core Pages
+
+| URL | File | Priority | Notes |
+|-----|------|----------|-------|
+| `/` | `src/pages/index.astro` | 1.0 | Homepage with hero, topics, template promo |
+| `/strategy` | `src/pages/strategy.astro` | 0.9 | Strategic framework overview |
+| `/about` | `src/pages/about.astro` | 0.7 | Maxwell Damba bio |
+
+### Articles
+
+| URL | File | Priority |
+|-----|------|----------|
+| `/articles` | `src/pages/articles/index.astro` | 0.9 |
+| `/articles/risk-based-maintenance` | `src/content/articles/risk-based-maintenance.mdx` | 0.8 |
+| `/articles/asset_criticality_analysis` | `src/content/articles/asset_criticality_analysis.mdx` | 0.8 |
+| `/articles/predictive-maintenance-roi` | `src/content/articles/predictive-maintenance-roi.mdx` | 0.8 |
+| `/articles/meter-vs-time` | `src/content/articles/meter-vs-time.mdx` | 0.8 |
+| `/articles/top-10-kpis` | `src/content/articles/top-10-kpis.mdx` | 0.8 |
+| `/articles/vuca-vs-bani` | `src/content/articles/vuca-vs-bani.mdx` | 0.7 |
+
+### Resources
+
+| URL | File | Priority |
+|-----|------|----------|
+| `/resources/templates` | `src/pages/resources/templates.astro` | 0.9 |
+| `/resources/documentation` | `src/pages/resources/documentation.astro` | 0.7 |
+| `/resources/case-studies` | `src/pages/resources/case-studies.astro` | 0.7 |
+| `/resources/best-practices` | `src/pages/resources/best-practices.astro` | 0.7 |
+
+### Product Pages
+
+| URL | File | Priority | Notes |
+|-----|------|----------|-------|
+| `/criticality-template` | `src/pages/criticality-template.astro` | 0.9 | Sales page — links to Gumroad |
+| `/checklist` | `src/pages/checklist.astro` | 0.8 | Free PDF download |
+
+---
+
+## Component Library
+
+### Layout Components
+
+| File | Purpose |
+|------|---------|
+| `src/layouts/Layout.astro` | Main layout — Navigation + Footer + SEO head |
+| `src/layouts/ArticleLayout.astro` | Article wrapper with metadata, back link |
+| `src/layouts/HomeLayout.astro` | ⚠️ Legacy — not in active use, candidate for deletion |
+
+### Content Components
+
+| File | Purpose |
+|------|---------|
+| `src/components/Navigation.astro` | Top nav with current page tracking |
+| `src/components/Footer.astro` | Site footer with links |
+| `src/components/ResourceNav.astro` | Secondary nav for resource pages |
+| `src/components/Callout.astro` | Highlighted info boxes (4 types) |
+| `src/components/Figure.astro` | Image wrapper with captions |
+| `src/components/KPI.astro` | KPI metric display |
+
+### Interactive Components
+
+| File | Purpose |
+|------|---------|
+| `src/components/RiskMatrix.jsx` | Full 5×5 risk assessment matrix |
+| `src/components/RiskMatrixCompact.jsx` | Inline compact risk matrix |
+| `src/components/RiskMatrixInteractive.jsx` | Hover-enabled detailed matrix |
+
+---
+
+## SEO
+
+### Meta Tags (Layout.astro)
+- `<title>` — `{Page Title} | PM Playbook`
+- `<meta name="description">` — unique per page
+- `<link rel="canonical">` — dynamically generated from `Astro.url.pathname`
+- `og:title`, `og:description`, `og:type`, `og:url`, `og:image`, `og:site_name`, `og:locale`
+- `twitter:card`, `twitter:title`, `twitter:description`, `twitter:image`
+
+### OG Image
+- File: `public/images/og-image.svg`
+- Dimensions: 1200 × 630px
+- Served at: `https://assetcareplaybook.com/images/og-image.svg`
+
+### Structured Data (Layout.astro)
+- `Organization` schema — name, URL, logo, email, address, LinkedIn
+
+### Sitemap & Robots
+- `public/sitemap.xml` — all pages with priority and changefreq
+- `public/robots.txt` — allows all, blocks `/dist/`, `/.astro/`, references sitemap
+
+---
+
+## Asset Structure
+
+```
+public/
+├── favicon.svg
+├── favicon.ico
+├── robots.txt
+├── sitemap.xml
+└── images/
+    ├── og-image.svg
+    └── (article images)
+```
+
+---
+
+## Styling
+
+### Global (`src/styles/global.css`)
+CSS variables, base styles, responsive patterns, accessibility.
+
+### Hero Styles (`src/styles/hero-styles.css`)
+Hero-specific animations and layout.
+
+### Brand Colors
+
+| Token | Value | Usage |
+|-------|-------|-------|
+| `--primary` | `#ff6b00` | Orange — CTAs, accents |
+| `--secondary` | `#00d9ff` | Cyan — headings, highlights |
+| `--dark` | `#0a0e1a` | Background |
+| `--mid-dark` | `#0d1525` | Card backgrounds |
+| `--light` | `#ffffff` | Body text |
+
+> Note: `SITEMAP.md` previously listed incorrect brand colors inherited from an early design pass. The above reflects the live dark theme.
+
+---
+
+## Build & Deploy
+
+```bash
+npm run dev        # Local dev server
+npm run build      # Static build → dist/
+npm run preview    # Preview production build
+```
+
+**Host**: Cloudflare Pages
+**Deploy**: Git push to main branch triggers auto-deploy
+
+---
+
+## Redirect Rules (Cloudflare Dashboard)
+
+| From | To | Type |
+|------|----|------|
+| `pmplaybook.blog/*` | `https://assetcareplaybook.com/$1` | 301 Permanent |
+
+---
+
+## Roadmap
+
+- [ ] Fix ConvertKit form URL in `templates.astro` (currently placeholder)
+- [ ] Add `Article` JSON-LD schema to `ArticleLayout.astro`
+- [ ] Add reading time to article headers
+- [ ] Add related articles at end of each article
+- [ ] Source / caveat stat claims on homepage (47%, 35%, 3-5x)
+- [ ] Remove or repurpose `HomeLayout.astro`
+- [ ] Article search / tag filtering
+- [ ] RSS feed
+- [ ] Table of contents per article
+- [ ] Analytics integration
